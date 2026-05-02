@@ -10,6 +10,7 @@ interface AdminState {
   updateProductStock: (productId: string, stock: number) => void;
   deleteProduct: (productId: string) => void;
   addProduct: (product: Product) => void;
+  updateProductStatus: (productId: string, updates: Partial<Product>) => void;
 }
 
 export const useAdminStore = create<AdminState>((set) => ({
@@ -21,6 +22,9 @@ export const useAdminStore = create<AdminState>((set) => ({
   })),
   updateProductStock: (productId, stock) => set((state) => ({
     products: state.products.map(p => p.id === productId ? { ...p, stock } : p)
+  })),
+  updateProductStatus: (productId, updates) => set((state) => ({
+    products: state.products.map(p => p.id === productId ? { ...p, ...updates } : p)
   })),
   deleteProduct: (productId) => set((state) => ({
     products: state.products.filter(p => p.id !== productId)
